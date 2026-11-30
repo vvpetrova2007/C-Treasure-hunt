@@ -1,0 +1,23 @@
+# Compiled binaries and object files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.pdb
+*.ilk
+*.class
+*.jar
+
+# Build directories
+build/
+out/
+bin/
+cmake-build-*/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

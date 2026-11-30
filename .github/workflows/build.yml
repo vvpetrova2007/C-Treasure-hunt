@@ -1,0 +1,38 @@
+name: Build and Test Treasure Hunt
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build C++ Engine and Tests
+        run: cmake --build build
+
+      - name: Run C++ Unit Tests
+        run: ctest --test-dir build --output-on-failure
+
+  build-java-gui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java Swing GUI
+        run: |
+          mkdir -p out
+          javac -d out gui/TreasureHuntGUI.java
